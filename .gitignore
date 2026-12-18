@@ -1,0 +1,58 @@
+# B&R Automation Studio 4 & 6 .gitignore
+# Place in the same folder as the .apj file.
+# If your Automation Studio project is in a subfolder, adjust leading "/" paths accordingly.
+
+# Core Automation Studio (AS 4.x & AS 6.x)
+/Temp/
+/Binaries/
+/AS/System/
+/Upgrades/
+/Diagnosis/**
+/*.set
+/*.isopen
+**/debug.log
+
+# Optional: uncomment to version watch windows and trace configurations
+#!/Diagnosis/**/
+#!/Diagnosis/**/*.[Pp][Vv][Mm]
+#!/Diagnosis/**/*.[Tt][Cc]
+
+# Safety: Legacy Safety & mapp Safety (SafeDESIGNER)
+# Track the entire Safety project by default (including DLFiles and all .set files).
+# Keep /*.set rooted above; a global *.set rule breaks SafeDESIGNER (cpu.set, task.set).
+# Binary files cannot be merged; only one engineer should edit Safety at a time.
+#
+# Optional: exclude SafeDESIGNER compile-time debug files in C/PLC/R/CPU
+# (covers both Legacy Safety and mapp Safety) while keeping required files:
+#/Physical/**/C/PLC/R/CPU/*
+#!/Physical/**/C/PLC/R/CPU/*.[Xx][Mm][Ll]
+#!/Physical/**/C/PLC/R/CPU/src.st1
+#!/Physical/**/C/PLC/R/CPU/tmp.sto
+#!/Physical/**/C/PLC/R/CPU/*.[Ss][Ee][Tt]
+
+# Safety: Safety+ / SafeDesigner+ (AS 6 / SafeLOGIC-X)
+**/src-gen/
+**/.artifactidentity/src-gen.json
+**/oem-data/
+**/.shadowcopy/
+**/target/
+**/.log/
+**/libspecs/
+**/.cproject
+
+# Editors, Automation Studio Code (VS Code extensions in AS 6.9+, Theia in earlier AS 6.x) & OS files
+.vscode/
+.theia/
+.idea/
+*~
+~*
+*.[Bb][Aa][Kk]
+*.[Oo][Rr][Ii][Gg]
+*.$$$
+*.[Tt][Ee][Mm][Pp]
+*.[Tt][Mm][Pp]
+*.[Ss][Ww][Pp]
+[Tt]humbs.db
+[Dd]esktop.ini
+.DS_Store
+$RECYCLE.BIN/

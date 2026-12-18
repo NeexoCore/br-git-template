@@ -1,0 +1,10 @@
+# B&R Automation Studio 4 & 6 .gitattributes
+# Keep original line endings (protects CRLF, DTM, firmware, Safety and binaries)
+* -text
+
+# Prevent broken auto-merges on XML configuration files
+*.uad -merge
+*.mpalarmxcore -merge
+
+# Treat .ext files as binary
+*.ext binary
