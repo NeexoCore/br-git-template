@@ -22,25 +22,25 @@
 # Keep /*.set rooted above; a global *.set rule breaks SafeDESIGNER (cpu.set, task.set).
 # Binary files cannot be merged; only one engineer should edit Safety at a time.
 #
-# Optional: exclude SafeDESIGNER compile-time debug files in C/PLC/R/CPU
-# (covers both Legacy Safety and mapp Safety) while keeping required files:
+# Optional (disabled by default): exclude files in C/PLC/R/CPU
+# except the file types listed below. Test on your own project before enabling.
 #/Physical/**/C/PLC/R/CPU/*
 #!/Physical/**/C/PLC/R/CPU/*.[Xx][Mm][Ll]
 #!/Physical/**/C/PLC/R/CPU/src.st1
 #!/Physical/**/C/PLC/R/CPU/tmp.sto
 #!/Physical/**/C/PLC/R/CPU/*.[Ss][Ee][Tt]
 
-# Safety: Safety+ / SafeDesigner+ (AS 6 / SafeLOGIC-X)
-**/src-gen/
-**/.artifactidentity/src-gen.json
-**/oem-data/
-**/.shadowcopy/
-**/target/
-**/.log/
-**/libspecs/
-**/.cproject
+# Safety: Safety+ / SafeDesigner+ (AS 6 / SafeLOGIC-X), scoped to /Physical/
+/Physical/**/src-gen/
+/Physical/**/.artifactidentity/src-gen.json
+/Physical/**/oem-data/
+/Physical/**/.shadowcopy/
+/Physical/**/target/
+/Physical/**/.log/
+/Physical/**/libspecs/
+/Physical/**/.cproject
 
-# Editors, Automation Studio Code (VS Code extensions in AS 6.9+, Theia in earlier AS 6.x) & OS files
+# Editor metadata (.vscode/ and .theia/ from Automation Studio Code setups in AS 6.x) & OS files
 .vscode/
 .theia/
 .idea/

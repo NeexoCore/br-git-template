@@ -1,6 +1,6 @@
 # B&R Automation Studio Git Template
 
-Clean, production-ready `.gitignore` and `.gitattributes` files for B&R Automation Studio 4 and 6 projects, including mapp technologies and Safety.
+Clean, practical baseline `.gitignore` and `.gitattributes` files for B&R Automation Studio 4 and 6 projects, including mapp technologies and Safety.
 
 ## Quick start
 
@@ -10,12 +10,11 @@ Clean, production-ready `.gitignore` and `.gitattributes` files for B&R Automati
    git add --renormalize .
    git commit -m "Apply Automation Studio .gitattributes"
    ```
-3. In Automation Studio, open **Project -> Settings** and disable **Save Automation Runtime support files to project**. This keeps runtime binaries out of `/AS/System/` and prevents repository bloat.
 
-## Supported versions and technologies
+## Covered versions and technologies
 
-- **Automation Studio:** 4.x and 6.x (including AS 6.9)
-- **Automation Studio Code:** VS Code extensions (AS 6.9+) and standalone Eclipse Theia (earlier AS 6.x)
+- **Automation Studio:** 4.x and 6.x
+- **Editor metadata:** `.vscode/` and `.theia/` folders from Automation Studio Code setups in AS 6.x
 - **mapp & platform:** mapp View, mapp Motion, mapp Services, mapp Vision, OPC UA, DTM, ARsim, and ST/C/C++ libraries
 - **Safety:** Legacy Safety, mapp Safety (SafeDESIGNER), and Safety+ (SafeDesigner+ / SafeLOGIC-X)
 
@@ -25,21 +24,20 @@ Clean, production-ready `.gitignore` and `.gitattributes` files for B&R Automati
 
 - **Track the full Safety project by default:** Keep `DLFiles`, `src.st1`, `tmp.sto`, all POU folders, and all `.set` files (`cpu.set`, `task.set`) under version control so a fresh clone builds and transfers without requiring a manual SafeDESIGNER rebuild.
 - **No merging:** Safety project files are binary and cannot be merged. Coordinate work so only one engineer edits Safety at a time.
-- **Avoid accidental diffs:** SafeDESIGNER can touch files simply by opening a project. Discard unintended changes before committing.
-- **Optional `C/PLC/R/CPU` exclusion:** If you want to exclude compile-time debug artifacts inside `C/PLC/R/CPU` while keeping required files (`.xml`, `src.st1`, `tmp.sto`, `.set`), uncomment the optional block in `.gitignore`.
+- **Avoid accidental diffs:** In practice, SafeDESIGNER may modify files simply when opening a project. Review `git status` and discard unintended diffs before committing.
+- **Optional `C/PLC/R/CPU` exclusion:** The `.gitignore` contains a commented-out block that excludes files in `C/PLC/R/CPU` except selected file types. It is disabled by default; test it on your own project before enabling it.
 
 ### Safety+ / SafeDesigner+ (AS 6 / SafeLOGIC-X)
 
-- Generated artifacts and local workspace folders (`src-gen/`, `.artifactidentity/src-gen.json`, `oem-data/`, `.shadowcopy/`, `target/`, `.log/`, `libspecs/`, `.cproject`) are ignored automatically.
-- Because `/Temp/SafetyPlus/` is local to each workstation, run one local build after `git clone` before starting online monitoring.
+- Generated artifacts and local workspace folders (`src-gen/`, `.artifactidentity/src-gen.json`, `oem-data/`, `.shadowcopy/`, `target/`, `.log/`, `libspecs/`, `.cproject`) are ignored by this `.gitignore`. The rules are scoped to `/Physical/`, so folders with the same names elsewhere, such as `Logical/target/`, stay tracked.
+- Because `/Temp/` is not tracked in Git, run a local build after `git clone` before going online with Safety+.
 
 ## Key rules and common pitfalls
 
-- **`* -text` in `.gitattributes`:** Preserves original CRLF line endings across Automation Studio files and prevents Git line-ending conversion from corrupting DTM, firmware, and Safety binaries.
-- **`-merge` on `*.uad` and `*.mpalarmxcore`:** Prevents Git from auto-merging XML configuration files into invalid states. Conflicting changes are flagged for explicit resolution instead.
-- **`*.ext binary`:** Treats `.ext` files strictly as binary.
-- **Never ignore `*.a` or `*.br` globally:** Binary libraries under `Logical/Libraries/*/SG4/` must remain tracked, otherwise rebuilds can finish without generating transfer files.
-- **Never ignore `*.set` globally:** Keeping `/*.set` rooted to the project root ignores local user settings while preserving `cpu.set` and `task.set` inside Safety folders.
+- **`* -text` in `.gitattributes`:** Preserves original line endings across Automation Studio files and avoids Git line-ending conversion issues on binary and configuration files.
+- **`-merge` on `*.uad` and `*.mpalarmxcore`:** Forces Git to stop for explicit manual resolution whenever both branches modify these XML configuration files, avoiding unsafe auto-merges.
+- **Never ignore `*.a` or `*.br` globally:** Binary libraries under `Logical/Libraries/*/SG4/` must remain tracked, otherwise clean clones can fail to build or produce incomplete build output.
+- **Never ignore `*.set` globally:** Rooting `/*.set` to the project root ignores local user settings while avoiding accidental exclusion of `cpu.set` and `task.set` inside Safety folders.
 - **No global `*.zip` rule:** Avoids unintentionally excluding packaged project assets or Safety+ artifacts.
 
 ## Verification checklist
