@@ -54,3 +54,7 @@ Before adopting the template as your team standard, run through these checks on 
 ---
 
 Maintained by [neexo ApS](https://www.neexo.dk/en).
+
+We develop PLC and motion control software in B&R Automation Studio. With virtual commissioning, we can test the code before the machine is built.
+
+[Explore our B&R engineering services →](https://www.neexo.dk/en/br-automation-studio)
